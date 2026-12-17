@@ -1,7 +1,17 @@
 {% extends "app_base.html" %}
 {% block content %}
-<h1>403 无权访问</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-{% if required_role %}<p>需要角色：{{ required_role }}</p>{% endif %}
-<p><a href="/">返回首页</a></p>
+<section class="panel">
+  {% if user or required_role %}
+    <em>403 · 权限不足</em>
+    <h1>无权访问此页面</h1>
+    {% if user %}<p>当前账号 {{ user.username }} · {{ user.role }}</p>{% endif %}
+    {% if required_role %}<p>所需角色为 {{ required_role }}。请使用相应权限的账号访问。</p>{% endif %}
+  {% else %}
+    <em>401 · 认证失败</em>
+    <h1>未能完成登录</h1>
+    <p>请从应用首页重新发起登录。</p>
+  {% endif %}
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <a class="primary" href="/">返回首页</a>
+</section>
 {% endblock %}

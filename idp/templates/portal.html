@@ -1,57 +1,59 @@
 {% extends "base.html" %}
-{% block content %}
-<h1>用户中心</h1>
-{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
-{% if msg %}<div class="notice">{{ msg }}</div>{% endif %}
-{% if password_changed %}<div class="notice">密码修改成功</div>{% endif %}
-<p>当前用户：{{ user.username }}（{{ user.role }}）</p>
-<section>
-  <h2>全局会话</h2>
-  <ul>
-  {% for s in tgc_sessions %}
-    <li>{{ s.id }} · {{ s.ip }} · {{ s.expires_at }}{% if s.current %}（当前）{% endif %}
-      <form method="post" action="/api/sessions/tgc/{{ s.id }}/revoke">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit">吊销</button>
+{% macro sessions(kind, records, heading) %}
+<section class="panel">
+  <h2>{{ heading }} <small>{{ records|length }}</small></h2>
+  {% for s in records %}
+  <article>
+    <div class="row">
+      <strong>
+        {% if kind == 'app' %}
+          {{ apps|selectattr('url', 'equalto', s.service)|map(attribute='name')|first|default(s.service) }}
+        {% else %}认证中心{% endif %}
+        #{{ s.id }} {% if s.current %}<em>当前会话</em>{% endif %}
+      </strong>
+      <form method="post" action="/api/sessions/{{ kind }}/{{ s.id }}/revoke">
+        {{ csrf(csrf_token) }}
+        <button class="revoke" type="submit" aria-label="吊销{{ heading }} #{{ s.id }}">吊销</button>
       </form>
-    </li>
-  {% else %}
-    <li>暂无</li>
-  {% endfor %}
-  </ul>
+    </div>
+    <p>IP　{{ s.ip or '—' }}</p>
+    <dl>
+      {% for label, time in [('创建时间',s.created_at), ('最近活动',s.last_active_at|default(none)), ('过期时间',s.expires_at)] %}
+      <div><dt>{{ label }}</dt><dd>{{ time or '—' }}</dd></div>
+      {% endfor %}
+    </dl>
+  </article>
+  {% else %}<p>暂无{{ heading }}</p>{% endfor %}
 </section>
-<section>
-  <h2>应用会话</h2>
-  <ul>
-  {% for s in app_sessions %}
-    <li>{{ s.service }} · {{ s.id }} · {{ s.ip }} · {{ s.expires_at }}{% if s.current %}（当前）{% endif %}
-      <form method="post" action="/api/sessions/app/{{ s.id }}/revoke">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit">吊销</button>
+{% endmacro %}
+{% block layout %}
+<header><div class="row">{{ brand() }}<a href="/logout">退出登录</a></div></header>
+<main class="portal">
+  <h1>用户中心</h1>
+  {% if error %}<p role="alert">{{ error }}</p>
+  {% elif password_changed %}<p role="status">密码修改成功</p>
+  {% elif msg %}<p role="status">{{ msg }}</p>{% endif %}
+  <section class="row panel account">
+    <div><h2>{{ user.display_name or user.username }} <em>{{ user.role }}</em></h2>
+      <p>{{ user.username }} · {{ user.email }}</p></div>
+    {{ links(apps) }}
+  </section>
+  <div class="columns">
+    <div>
+      {{ sessions('tgc', tgc_sessions, '全局会话') }}
+      {{ sessions('app', app_sessions, '应用会话') }}
+    </div>
+    <section class="panel">
+      <h2>修改密码</h2>
+      <form method="post" action="/api/password">
+        {{ csrf(csrf_token) }}
+        {{ secret('old_password','原密码',true) }}
+        {{ secret('new_password','新密码') }}
+        {{ rules() }}
+        {{ secret('confirm_password','确认新密码') }}
+        <button type="submit">修改密码</button>
       </form>
-    </li>
-  {% else %}
-    <li>暂无</li>
-  {% endfor %}
-  </ul>
-</section>
-<section>
-  <h2>修改密码</h2>
-  <form method="post" action="/api/password">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <label>原密码 <input type="password" name="old_password" required></label>
-    <label>新密码 <input type="password" name="new_password" required></label>
-    <label>确认新密码 <input type="password" name="confirm_password" required></label>
-    <button type="submit">修改密码</button>
-  </form>
-</section>
-<section>
-  <h2>应用入口</h2>
-  <ul>
-  {% for app in apps %}
-    <li><a href="{{ app.url }}">{{ app.name }}</a></li>
-  {% endfor %}
-  </ul>
-</section>
-<p><a href="/logout">退出登录</a></p>
+    </section>
+  </div>
+</main>
 {% endblock %}

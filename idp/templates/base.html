@@ -1,14 +1,99 @@
+{% macro brand() %}
+<div class="brand">
+  <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#2457db"/>
+    <path d="M7 25V12m22 13V12M6 15q12 14 24 0M12 20v5m6-4v4m6-5v5" fill="none" stroke="white" stroke-width="2.5"/>
+  </svg>
+  云桥 <span>统一认证中心</span>
+</div>
+{% endmacro %}
+
+{% macro links(items) %}
+<nav class="links" aria-label="应用入口">
+  {% for item in items %}
+    <a href="{{ item.url }}"><b>{{ item.name[-1] }}</b>{{ item.name }} <span aria-hidden="true">↗</span></a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{% macro secret(name, label, current=false) %}
+<div>
+  <label for="{{ name }}">{{ label }}</label>
+  <div class="secret">
+    <input id="{{ name }}" name="{{ name }}" type="password" required
+           autocomplete="{{ 'current-password' if current else 'new-password' }}"
+           {% if not current %}minlength="10" aria-describedby="rules"{% endif %}>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro rules() %}
+<p id="rules">至少 10 位，包含大写字母、小写字母、数字和特殊字符。</p>
+{% endmacro %}
+
+{% macro csrf(token) %}
+<input type="hidden" name="csrf_token" value="{{ token }}">
+{% endmacro %}
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
+  <meta name="referrer" content="no-referrer">
+  <title>{{ title|default('云桥 · 统一认证中心', true) }}</title>
   <link rel="stylesheet" href="/static/css/sso.css">
+  <script defer src="/static/js/portal.js"></script>
 </head>
 <body>
-  <main class="container">
-    {% block content %}{% endblock %}
-  </main>
+{% block layout %}
+<main class="entry">
+  <aside>
+    {{ brand() }}
+    <div class="intro">
+      <strong>一次登录，畅行多应用</strong>
+      <p>使用同一账号访问应用 A 和应用 B</p>
+    </div>
+    <svg class="scene" viewBox="0 0 520 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="#a8daff"/><stop offset="1" stop-color="#3678e8"/>
+        </linearGradient>
+        <g id="tower">
+          <path fill="#1644af" d="M-10 300L-7 76H6L11 300Z"/>
+          <path fill="#608ff5" d="M-7 76H0L-2 300H-10Z"/>
+          <path fill="#13358f" d="M-16 290H16L22 304H-22Z"/>
+        </g>
+      </defs>
+      <circle cx="355" cy="140" r="71" fill="#fffbdf"/>
+      <path fill="#a5cdfb" d="M0 154L64 126 115 159 175 138 279 197 385 169 471 119 520 141V291H0Z"/>
+      <path fill="#76a9f4" d="M0 143L72 189 143 170 255 234 355 212 445 178 520 160V280H0Z"/>
+      <path fill="#4c86e7" d="M0 208L105 218 244 269 370 234 520 201V280H0Z"/>
+      <path fill="url(#water)" d="M0 268H520V440H0Z"/>
+      <g stroke="#e9faff" stroke-width="3">
+        {% for i in range(16) %}
+        <path d="M{{ 335 - i*2 + (i%3)*9 }} {{ 272+i*6 }}h{{ 40+i*2 }}"/>
+        {% endfor %}
+      </g>
+      <g stroke="#265ad1" fill="none">
+        <path stroke-width="4" d="M-20 183Q85 167 150 76Q255 308 410 126Q454 188 530 192"/>
+        {% for i in range(1,16) %}
+          {% set t = i/16 %}
+          <path d="M{{150+210*t+50*t*t}} {{76+464*t-414*t*t}}V243"/>
+        {% endfor %}
+      </g>
+      <use href="#tower" transform="translate(410 70) scale(.72)"/>
+      <use href="#tower" x="150"/>
+      <path fill="#102f87" d="M0 224L520 244V251L0 240Z"/>
+      <path fill="#265ac8" d="M0 210Q64 225 119 286L205 316H0ZM520 229L481 256 446 276H520Z"/>
+      <path fill="#123fa7" d="M0 279L91 313 136 349 277 390 397 440H0ZM520 309L450 347 303 387 213 440H520Z"/>
+      <path fill="#102e7a" d="M0 349L157 391 253 440H0ZM520 363L399 400 319 440H520Z"/>
+      <path stroke="#234eb1" stroke-width="2" fill="none" d="M225 86q10-2 15 5 5-10 15-11m-1-22q7 0 11 5 3-7 11-7"/>
+    </svg>
+    {% block entrances %}{% endblock %}
+  </aside>
+  <section class="sheet">{% block content %}{% endblock %}</section>
+</main>
+{% endblock %}
 </body>
 </html>
