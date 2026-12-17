@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>统一登录</h1>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="service" value="{{ service }}">
+  <label>用户名 <input type="text" name="username" value="{{ username }}" required></label>
+  <label>密码 <input type="password" name="password" required></label>
+  <button type="submit">登录</button>
+</form>
+<p><a href="{{ register_url }}">注册新账号</a></p>
+<p>演示账号：alice / Alice@123456，admin / Admin@123456</p>
+{% endblock %}

@@ -1,0 +1,30 @@
+[project]
+name = "sso-project"
+version = "0.1.0"
+description = "单点登录（SSO）系统：1 个认证中心（IdP）+ 2 个业务应用（SP），自研票据式单点登录，含单点登出。"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "jinja2==3.1.5",
+    "python-multipart==0.0.20",
+    "sqlalchemy==2.0.36",
+    "argon2-cffi==23.1.0",
+    "httpx==0.28.1",
+    "pytest==8.3.4",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "idp", "apps"]
+markers = [
+    "e2e: 端到端测试（需要真实 hosts 与三个服务，默认跳过，使用 pytest -m e2e 启用）",
+]

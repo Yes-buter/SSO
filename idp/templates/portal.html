@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>用户中心</h1>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if msg %}<div class="notice">{{ msg }}</div>{% endif %}
+{% if password_changed %}<div class="notice">密码修改成功</div>{% endif %}
+<p>当前用户：{{ user.username }}（{{ user.role }}）</p>
+<section>
+  <h2>全局会话</h2>
+  <ul>
+  {% for s in tgc_sessions %}
+    <li>{{ s.id }} · {{ s.ip }} · {{ s.expires_at }}{% if s.current %}（当前）{% endif %}
+      <form method="post" action="/api/sessions/tgc/{{ s.id }}/revoke">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">吊销</button>
+      </form>
+    </li>
+  {% else %}
+    <li>暂无</li>
+  {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2>应用会话</h2>
+  <ul>
+  {% for s in app_sessions %}
+    <li>{{ s.service }} · {{ s.id }} · {{ s.ip }} · {{ s.expires_at }}{% if s.current %}（当前）{% endif %}
+      <form method="post" action="/api/sessions/app/{{ s.id }}/revoke">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit">吊销</button>
+      </form>
+    </li>
+  {% else %}
+    <li>暂无</li>
+  {% endfor %}
+  </ul>
+</section>
+<section>
+  <h2>修改密码</h2>
+  <form method="post" action="/api/password">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>原密码 <input type="password" name="old_password" required></label>
+    <label>新密码 <input type="password" name="new_password" required></label>
+    <label>确认新密码 <input type="password" name="confirm_password" required></label>
+    <button type="submit">修改密码</button>
+  </form>
+</section>
+<section>
+  <h2>应用入口</h2>
+  <ul>
+  {% for app in apps %}
+    <li><a href="{{ app.url }}">{{ app.name }}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+<p><a href="/logout">退出登录</a></p>
+{% endblock %}

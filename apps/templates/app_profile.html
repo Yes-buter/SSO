@@ -1,0 +1,12 @@
+{% extends "app_base.html" %}
+{% block content %}
+<h1>个人资料 · {{ app_name }}</h1>
+<ul>
+  <li>用户 ID：{{ user.id }}</li>
+  <li>用户名：{{ user.username }}</li>
+  <li>邮箱：{{ user.email }}</li>
+  <li>展示名：{{ user.display_name }}</li>
+  <li>角色：{{ user.role }}</li>
+</ul>
+<p><a href="/">返回首页</a></p>
+{% endblock %}

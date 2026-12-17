@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>请求出错了</h1>
+<p class="error" role="alert">{{ code }}：{{ message }}</p>
+{% if back_url %}<p><a href="{{ back_url }}">返回</a></p>{% endif %}
+{% endblock %}
