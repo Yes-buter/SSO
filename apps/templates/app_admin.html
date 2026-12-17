@@ -1,6 +1,10 @@
 {% extends "app_base.html" %}
 {% block content %}
-<h1>管理页 · {{ app_name }}</h1>
-<p>{{ admin_note }}</p>
-<p><a href="/">返回首页</a></p>
+<section class="panel">
+  <em>{{ user.username }} · {{ user.role }}</em>
+  <h1>管理页</h1>
+  <p>此页面仅向管理员开放，普通用户可访问首页和个人资料。</p>
+  <blockquote>{{ admin_note }}</blockquote>
+  <a class="primary" href="/">返回首页</a>
+</section>
 {% endblock %}

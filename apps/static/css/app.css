@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f2f5fb;
+  --paper: #fff;
+  --ink: #142440;
+  --muted: #53647d;
+  --line: #dce3ee;
+  --accent: #2152cd;
+  --solid: #2152cd;
+  --danger: #ac243a;
+  --radius: 18px;
+  --space: clamp(20px, 3vw, 32px);
+  --shadow: 0 12px 40px #1029650a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1524;
+    --paper: #182338;
+    --ink: #f1f5ff;
+    --muted: #bac7dc;
+    --line: #354460;
+    --accent: #99beff;
+    --danger: #ffacb4;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.35; }
+h2 { font-size: 19px; }
+p, dt { color: var(--muted); }
+p { margin-top: 8px; }
+dt { font-size: 13px; }
+dd { margin-top: 4px; }
+header { background: var(--paper); border-bottom: 1px solid var(--line); }
+header .row, main { width: min(1120px, 92%); margin: auto; }
+header .row { padding-block: 18px; }
+.row, .brand { display: flex; align-items: center; gap: 12px; }
+.row { flex-wrap: wrap; justify-content: space-between; }
+.brand { font-size: 20px; font-weight: 750; color: var(--ink); }
+.panel {
+  background: var(--paper);
+  padding: var(--space);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+.primary, button[type=submit]:not(.revoke) {
+  display: block;
+  text-align: center;
+  padding: 12px 20px;
+  color: white;
+  background: var(--solid);
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: 16px;
+}
+.primary { margin-top: 28px; }
+.primary:hover, button[type=submit]:hover { filter: brightness(.92); }
+[role=alert], [role=status], em {
+  display: block;
+  font-style: normal;
+  color: var(--accent);
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+[role=alert] { color: var(--danger); border-left: 3px solid; }
+em { display: inline-block; padding: 3px 10px; font-size: 14px; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: background-color .16s, filter .16s, box-shadow .16s; }
+}
+
+.teal { --solid: #006664; --accent: light-dark(#006664, #75e5d3); }
+.purple { --solid: #5434ad; --accent: light-dark(#5434ad, #c9baff); }
+main, header .row { max-width: 980px; }
+.brand { margin-right: auto; }
+.brand b { background: var(--solid); color: white; border-radius: 10px; padding: 2px 11px; }
+main { padding-block: clamp(16px, 5vw, 60px); }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 60px);
+  border-radius: var(--radius);
+  color: white;
+  background: var(--solid);
+}
+.hero svg { position: absolute; height: 100%; right: 0; top: 0; fill: none; stroke: #ffffff66; z-index: -1; }
+.hero h1, em + h1 { margin-block: 16px 8px; }
+.hero h1 { max-width: 62%; }
+dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.profile { display: block; }
+.profile div { display: grid; grid-template-columns: 26% 1fr; border-top: 1px solid var(--line); padding-block: 14px; align-items: baseline; }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.actions a { background: var(--paper); border-radius: var(--radius); padding: var(--space); font-size: 18px; }
+.actions a:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+.actions span { display: block; font-size: 14px; color: var(--muted); font-weight: 400; margin-top: 6px; }
+.primary { width: fit-content; }
+blockquote { margin: 24px 0; padding: 16px; background: var(--bg); border-left: 4px solid var(--accent); }
+@media (max-width: 760px) {
+  .actions { grid-template-columns: 1fr; gap: 12px; }
+  dl { grid-template-columns: repeat(2, 1fr); }
+  .hero svg { opacity: .32; right: -110px; }
+  .hero h1 { max-width: none; }
+}

@@ -1,8 +1,32 @@
 {% extends "app_base.html" %}
 {% block content %}
-<h1>{{ app_name }}</h1>
-<p>欢迎，{{ user.display_name or user.username }}（{{ user.role }}）</p>
-<p>会话标识后 6 位：{{ sid_tail }}</p>
-<p>登录时间：{{ login_time }}</p>
-<p><a href="/profile">个人资料</a> · <a href="/admin">管理页</a></p>
+<section class="hero">
+  <strong>●　登录成功</strong>
+  <h1>欢迎，{{ user.display_name or user.username }}</h1>
+  <div>{{ app_name }} · {{ '协作空间' if is_b else '个人工作台' }}</div>
+  <svg viewBox="0 0 360 240" aria-hidden="true">
+    {% for i in range(22) %}
+      <rect x="{{ 50+i*4 }}" y="{{ -60+i*4 }}" width="{{ 360-i*8 }}" height="{{ 360-i*8 }}"
+            rx="{{ 180 if is_b else 54 }}" transform="rotate({{ i*3 }} 230 120)"/>
+    {% endfor %}
+  </svg>
+</section>
+<section class="panel">
+  <h2>本次登录</h2>
+  <dl>
+    <div><dt>用户名</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>角色</dt><dd>{{ user.role }}</dd></div>
+    <div><dt>会话 ID 后 6 位</dt><dd><code>{{ sid_tail[-6:] }}</code></dd></div>
+    <div><dt>登录时间</dt><dd>{{ login_time }}</dd></div>
+  </dl>
+</section>
+<nav class="actions" aria-label="快捷入口">
+  <a href="/profile">个人资料<span>查看账号信息</span></a>
+  <a href="/admin">管理页<span>仅管理员可访问</span></a>
+  {% if is_b %}
+    <a href="http://app1.test:8001">应用 A ↗<span>切换到个人工作台</span></a>
+  {% else %}
+    <a href="http://app2.test:8002">应用 B ↗<span>切换到协作空间</span></a>
+  {% endif %}
+</nav>
 {% endblock %}

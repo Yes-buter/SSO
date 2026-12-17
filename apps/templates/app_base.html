@@ -1,19 +1,21 @@
+{% set is_b = app_name == '应用 B' %}
 <!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ app_name }}</title>
+  <meta name="referrer" content="no-referrer">
+  <title>{{ app_name }} · 云桥</title>
   <link rel="stylesheet" href="/static/css/app.css">
 </head>
-<body>
-  <header>
-    <span>{{ app_name }}</span>
-    {% if user %}<span>{{ user.username }}</span>{% endif %}
-    {% if logout_url %}<a href="{{ logout_url }}">退出登录</a>{% endif %}
-  </header>
-  <main class="container">
-    {% block content %}{% endblock %}
-  </main>
+<body class="{{ 'purple' if is_b else 'teal' }}">
+<header>
+  <nav class="row" aria-label="主导航">
+    <a class="brand" href="/"><b>{{ 'B' if is_b else 'A' }}</b>{{ app_name }}</a>
+    <a href="http://sso.test:8000/portal">认证中心</a>
+    {% if user %}<a href="{{ logout_url|default('/logout', true) }}">单点登出</a>{% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
 </body>
 </html>

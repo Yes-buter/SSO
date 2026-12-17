@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>请求出错了</h1>
-<p class="error" role="alert">{{ code }}：{{ message }}</p>
-{% if back_url %}<p><a href="{{ back_url }}">返回</a></p>{% endif %}
+<div class="symbol warn" aria-hidden="true">!</div>
+<h1>请求未完成</h1>
+<p role="alert">{{ message }}</p>
+<p>错误码 <code>{{ code }}</code></p>
+<a class="primary" href="{{ back_url if back_url in ['/login','/register','/portal'] else '/login' }}">{{ '返回' if back_url in ['/register','/portal'] else '返回登录' }}</a>
 {% endblock %}
